@@ -1,6 +1,6 @@
 **Chamsys MagicQ**
 
-Go to [Chamsys](https://secure.chamsys.co.uk/magicq) to get more information about the diffrent consoles
+Go to [Chamsys](https://secure.chamsys.co.uk/magicq) to get more information about the different consoles
 
 We currently support the following actions, feedbacks and variables:
 
