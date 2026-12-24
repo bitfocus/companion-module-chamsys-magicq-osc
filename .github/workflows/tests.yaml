@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+      - run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Test the source
+        run: yarn test
+      - name: Package
+        run: yarn package
+      # The package is what Companion runs, and bundling can break things the source doesn't show
+      - name: Test the package
+        run: yarn test
+        env:
+          MODULE_ENTRY: pkg/chamsys-magicq-osc/main.js
