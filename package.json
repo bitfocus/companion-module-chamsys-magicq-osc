@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "format": "prettier -w .",
-    "package": "companion-module-build"
+    "package": "companion-module-build",
+    "test": "node --test --test-force-exit \"test/*.test.*js\""
   },
   "license": "MIT",
   "repository": {
@@ -21,6 +22,7 @@
     "osc": "^2.4.5"
   },
   "devDependencies": {
+    "@companion-module/host": "^1.2.1",
     "@companion-module/tools": "^3.2.2",
     "prettier": "^3.10.3"
   },
