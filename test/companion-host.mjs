@@ -16,7 +16,9 @@ const imported = await import(pathToFileURL(path.resolve(root, entry)).href)
 
 /** The module class, with anything else the entrypoint exports attached to it */
 export const Module = imported.default
-export const upgradeScripts = imported.UpgradeScripts ?? Module.UpgradeScripts ?? []
+// Companion only looks for this export, and runs no upgrade scripts if it is missing
+export const upgradeScripts = imported.UpgradeScripts
+assert.ok(Array.isArray(upgradeScripts), `${entry} does not export UpgradeScripts`)
 const apiVersion = readJson('node_modules/@companion-module/base/package.json').version
 
 const logs = []
