@@ -595,7 +595,7 @@ export default class MagicQInstance extends InstanceBase {
 				width: 12,
 				label: 'Information',
 				value:
-					'To enable OSC on MagicQ you need to set the mode, and the transmit/receive port numbers in Setup, View Settings, Network. Setting a port to 0 disables transmitting/receiving of OSC. The OSC TX IP will also need to be set to the IP of this Companion instance to recieve feedback. More information is available in the MagicQ manual here: https://docs.chamsys.co.uk/magicq/open-sound-control/OSC.html',
+					'To enable OSC on MagicQ you need to set the mode, and the transmit/receive port numbers in Setup, View Settings, Network. Setting a port to 0 disables transmitting/receiving of OSC. The OSC TX IP will also need to be set to the IP of this Companion instance to receive feedback. More information is available in the MagicQ manual here: https://docs.chamsys.co.uk/magicq/open-sound-control/OSC.html',
 			},
 			{
 				type: 'textinput',
@@ -654,7 +654,7 @@ export default class MagicQInstance extends InstanceBase {
 				id: 'forwardPort',
 				label: 'Companion OSC Listen Port',
 				tooltip:
-					'The port to forward OSC messages to Companion (you con enable this and find the port in the Companion Settings)',
+					'The port to forward OSC messages to Companion (you can enable this and find the port in the Companion Settings)',
 				default: '12321',
 				width: 4,
 				regex: Regex.PORT,
